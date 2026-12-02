@@ -12,7 +12,8 @@ import { ClipboardList, Edit2, LayoutTemplate, Trash2, Zap } from "lucide-react"
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
-const WebhookTable = ({ data, isLoading, localStatuses, onEdit, onDelete, onToggle, onViewPayload, onSortChange, page, limit, onPageChange, onLimitChange, totalCount }: WebhookTableProps) => {
+const WebhookTable = ({ data, isLoading, localStatuses, onEdit, onDelete, onToggle, onViewPayload, onSortChange, page, limit, onPageChange, onLimitChange, totalCount }: WebhookTableProps) => { 
+
   const { t } = useTranslation();
   const router = useRouter();
 

@@ -4,6 +4,7 @@
 import ConfirmModal from "@/src/shared/ConfirmModal";
 import CommonHeader from "@/src/shared/CommonHeader";
 import { useCreateQuickReplyMutation, useDeleteQuickReplyMutation, useGetQuickRepliesQuery, useToggleFavoriteQuickReplyMutation, useUpdateQuickReplyMutation, QuickReply } from "@/src/redux/api/quickReplyApi";
+
 import { useAppSelector } from "@/src/redux/hooks";
 import { MessageSquareText, Plus, Star } from "lucide-react";
 import { useState } from "react";
@@ -19,11 +20,12 @@ import { Settings2 } from "lucide-react";
 type FilterTab = "all" | "favorites" | "mine";
 
 const QuickRepliesContainer = () => {
+
   const { t } = useTranslation();
   const { user } = useAppSelector((state: any) => state.auth);
-
+  
   const [searchTerm, setSearchTerm] = useState("");
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(1);    
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingData, setEditingData] = useState<QuickReply | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
