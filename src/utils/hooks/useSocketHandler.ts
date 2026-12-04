@@ -255,11 +255,8 @@ export const useSocketHandler = () => {
         return;
       }
 
-      const targetPhoneId = newMessage.whatsapp_phone_number_id || selectedPhoneNumberId;
-      if (!targetPhoneId) {
-        return;
-      }
-
+      // Note: do not bail out when there is no channel id — Telegram/Facebook messages and
+      // the "all channels" inbox must still refresh the sidebar.
       const activeQueries = Object.values(queriesRef.current || {});
       
       let chatFoundInAnyQuery = false;
@@ -326,7 +323,7 @@ export const useSocketHandler = () => {
 
       dispatch(chatApi.util.invalidateTags(["Chats"]));
     },
-    [dispatch, selectedPhoneNumberId, selectedChat]
+    [dispatch, selectedChat]
   );
 
   const scheduleBotReplyFetch = useCallback(() => {
